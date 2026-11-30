@@ -11,3 +11,6 @@ Pendiente.
 
 ## Próximos pasos / TP final
 Pendiente.
+
+## Esquema de red
+![Esquema de red](img/esquema-red.png)
