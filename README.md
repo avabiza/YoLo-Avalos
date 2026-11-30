@@ -1,4 +1,4 @@
-#YoLo · Panel de control
+# YoLo · Panel de control
 
 ## Qué es
 Aplicación web para controlar el robot YoLo. En esta etapa simula el envío de comandos desde el panel, actualiza el estado y registra los últimos comandos en el historial, manteniendo los identificadores y atributos requeridos para su funcionamiento.
