@@ -16,9 +16,32 @@ const mensajes = {
   stop: "Robot detenido",
 };
 
-function enviarComando(comando) {
-  // TP final: acá va el fetch al servidor.
-  estado.textContent = mensajes[comando];
+async function enviarComando(comando) {
+  let textoEstado = mensajes[comando];
+
+  try {
+    const respuesta = await fetch("http://localhost:3000/api/comando", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ comando }),
+    });
+
+    if (!respuesta.ok) {
+      throw new Error(`Error HTTP ${respuesta.status}`);
+    }
+
+    const datos = await respuesta.json();
+    if (datos && datos.mensaje) {
+      textoEstado = datos.mensaje;
+    }
+  } catch (error) {
+    console.warn("Sin conexión con el servidor todavía:", error);
+    textoEstado = `${mensajes[comando]} (sin servidor activo)`;
+  }
+
+  estado.textContent = textoEstado;
   agregarAlHistorial(comando);
 }
 
